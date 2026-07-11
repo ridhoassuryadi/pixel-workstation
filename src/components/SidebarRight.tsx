@@ -57,7 +57,7 @@ export function SidebarRight() {
         <div className="p-1">
           <h3 className="font-bold text-xs text-text-secondary tracking-widest mb-3">技能树 / Skills</h3>
           <div className="flex flex-col gap-2">
-            {skills.map((skill, i) => (
+            {skills.map((skill) => (
               <div key={skill.name} className="flex justify-between items-center group cursor-pointer hover:bg-text-secondary/5 p-0.5 rounded-sm transition-colors">
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="w-5 h-5 border-2 border-text-primary bg-white flex items-center justify-center shadow-[1px_1px_0_var(--text-primary)] shrink-0">

@@ -58,7 +58,7 @@ export function SidebarLeft() {
                   bg="var(--accent-green)" 
                   padding={2} 
                   className="shadow-[1px_1px_0_rgba(0,0,0,0.15)] cursor-default"
-                  style={{ '--pixel-scale': '1' } as any}
+                  style={{ '--pixel-scale': '1' } as React.CSSProperties}
                 >
                   {content}
                 </PixelFrame>

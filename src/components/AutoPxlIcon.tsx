@@ -1,28 +1,32 @@
 'use client';
 
 import React from 'react';
-import { PxlKitIcon, AnimatedPxlKitIcon } from '@pxlkit/core';
+import {
+  PxlKitIcon,
+  AnimatedPxlKitIcon,
+  type AnyIcon,
+  type AnimatedPxlKitData,
+  isAnimatedIcon,
+} from '@pxlkit/core';
 
 interface AutoPxlIconProps {
-  icon: any;
+  icon: AnyIcon;
   size?: number;
   appearance?: 'solid' | 'palette';
   color?: string;
   className?: string;
 }
 
+function isAnimated(icon: AnyIcon): icon is AnimatedPxlKitData {
+  return isAnimatedIcon(icon);
+}
+
 export function AutoPxlIcon({ icon, ...props }: AutoPxlIconProps) {
   if (!icon) return null;
-  
-  // 兼容各种可能的动画图标特征判断
-  const isAnimated = 
-    ('frames' in icon && Array.isArray(icon.frames)) || 
-    'keyframes' in icon || 
-    ('frameDuration' in icon);
 
-  if (isAnimated) {
+  if (isAnimated(icon)) {
     return <AnimatedPxlKitIcon icon={icon} {...props} />;
   }
-  
+
   return <PxlKitIcon icon={icon} {...props} />;
 }
