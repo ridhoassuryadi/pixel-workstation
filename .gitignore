@@ -33,6 +33,7 @@ next-env.d.ts
 .tanstack/
 dist/
 .wrangler/
+src/routes/routeTree.gen.ts
 
 # Vitest
 coverage/
