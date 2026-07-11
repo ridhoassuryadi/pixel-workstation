@@ -1,4 +1,3 @@
-import { createServerFn } from '@tanstack/start-client-core'
 import { z } from 'zod'
 import { FrontmatterSchema } from './schema'
 
@@ -12,21 +11,18 @@ const modules = import.meta.glob<MDXModule>(
   { eager: true }
 )
 
-export const listPosts = createServerFn().handler(() => {
-  const parsed = Object.values(modules).map((mod) =>
+const allPosts = () =>
+  Object.values(modules).map((mod) =>
     FrontmatterSchema.parse(mod.frontmatter)
   )
-  return parsed.sort((a, b) => b.date.localeCompare(a.date))
-})
 
-export const getPost = createServerFn({ method: 'GET' })
-  .validator(z.object({ slug: z.string() }))
-  .handler(async ({ data }) => {
-    const match = Object.values(modules).find(
-      (mod) =>
-        FrontmatterSchema.safeParse(mod.frontmatter).success &&
-        FrontmatterSchema.parse(mod.frontmatter).slug === data.slug
-    )
-    if (!match) throw new Error('NOT_FOUND')
-    return FrontmatterSchema.parse(match.frontmatter)
-  })
+export const listPosts = async () =>
+  allPosts().sort((a, b) => b.date.localeCompare(a.date))
+
+export const getPost = async ({ data }: { data: { slug: string } }) => {
+  const match = allPosts().find((meta) => meta.slug === data.slug)
+  if (!match) throw new Error('NOT_FOUND')
+  return match
+}
+
+export const _inputSchema = z.object({ slug: z.string() })
