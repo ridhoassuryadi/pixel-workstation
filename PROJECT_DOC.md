@@ -1,15 +1,20 @@
 # PxlBlog (Pixel Art Web OS Blog) - 项目上下文与交接文档
 
 ## 1. 项目简介 (Project Overview)
-本项目是一个基于 Next.js 15 (App Router) + React 19 + Tailwind CSS 构建的 Web 项目，旨在实现一个具有“像素风（Pixel Art）”和“伪桌面操作系统（Web OS）”体验的个人博客/展示页。项目大量使用了 `@pxlkit` 生态的 UI 组件、图标库和字体。
+本项目是一个基于 TanStack Start + React 19 + Vite + Tailwind CSS 构建的 Web 项目，旨在实现一个具有“像素风（Pixel Art）”和“伪桌面操作系统（Web OS）”体验的个人博客/展示页。项目大量使用了 `@pxlkit` 生态的 UI 组件、图标库和字体。
 
-## 2. 核心技术栈 (Tech Stack)
-- **框架:** Next.js 15 (App Router), React 19
-- **样式:** Tailwind CSS
-- **UI 库:** `@pxlkit/ui-kit` (包含像素风容器、面板、排版等)
-- **图标:** `@pxlkit/icons` (像素级静态/动态图标，如 `PxlKitIcon`, `AnimatedPxlKitIcon`)
-- **字体:** `zpix` (中文字体) + `PxlKit Mono` (数字/英文字体，来自 `@pxlkit`)
-- **代码规范:** TypeScript, ESLint, Prettier
+## 2. Tech Stack
+
+- **Framework**: TanStack Start (Vite-based) + React 19
+- **Routing**: TanStack Router (file-based, type-safe, `src/routes/`)
+- **Server runtime**: Cloudflare Pages Functions (Nitro preset `cloudflare-pages`)
+- **Styling**: Tailwind CSS v4 + `@pxlkit/ui-kit` styles + zpix / PxlKit Mono fonts
+- **Content**: MDX (Markdown + JSX) processed at build time via `@mdx-js/rollup`
+- **Server functions**: TanStack Start `createServerFn` for typed APIs (replaces Next.js Route Handlers)
+- **State**: Zustand (UI state only)
+- **Schema**: Zod (frontmatter + server function input validation)
+- **Linting**: TypeScript + ESLint + Prettier
+- **Tests**: Vitest (unit) + Playwright (smoke E2E)
 
 ## 3. 已完成的核心架构与功能 (Current Status & Achievements)
 我们已经完成了一个**无响应式拉伸变形**的“固定画幅”场景架构，使得网页在大屏幕和小屏幕上都能保持像素游戏般的完美比例缩放。
@@ -31,22 +36,36 @@
 4. **Git 与工程化修复:**
    - 解决了 VS Code 中由于未正确过滤 `.next` 和 `node_modules` 导致出现上万个待提交文件的 Git 缓存问题（已通过清理 Git 缓存和优化 `.gitignore` 彻底解决）。
 
-## 4. 下一步开发计划 (Next Steps & TODOs)
-换环境后，可以直接基于当前进度继续开发：
+## 4. Next Steps
 
-- [ ] **数据对接与渲染**: 替换 `mock.ts` 中的假数据，对接真实的博客文章 CMS 或 Markdown 文件解析系统。
-- [ ] **交互与动画**: 为窗口添加拖拽、最小化/最大化等真实的 Web OS 交互体验。
-- [ ] **业务页面补充**: 设计和实现“文章详情页”、“关于我”等具体子页面，保证在像素风窗口内嵌显示。
-- [ ] **音效系统 (可选)**: 引入点击、开窗等 8-bit 复古像素音效，增强沉浸感。
+- [ ] **MDX ingestion pipeline** — already wired (see `src/server/posts.ts`); add real content in `src/content/posts/`.
+- [ ] **Window interactions** — drag, minimise, maximise via Zustand store.
+- [ ] **Business pages** — implement `/about`, `/projects`, etc. as new routes.
+- [ ] **Audio system** — 8-bit click + open-window sounds via `Audio` API inside `ClientOnly`.
+- [ ] **Cloudflare KV** — add a `BLOG_KV` namespace for likes/views (uncomment `[[kv_namespaces]]` in `wrangler.toml`).
 
-## 5. 如何运行项目 (How to Run)
+## 5. How to Run
+
 ```bash
-# 安装依赖
+# Install deps
 pnpm install
 
-# 启动开发服务器
-pnpm run dev
+# Start dev server (Vite + Nitro)
+pnpm dev
 
-# 构建生产版本
-pnpm run build
+# Lint + typecheck
+pnpm lint
+pnpm typecheck
+
+# Unit tests (Vitest)
+pnpm test
+
+# Playwright smoke tests
+pnpm test:e2e
+
+# Production build (output → dist/)
+pnpm build
+
+# Deploy to Cloudflare Pages
+pnpm deploy
 ```
