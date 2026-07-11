@@ -12,7 +12,10 @@ export default defineConfig({
     }),
   ],
   test: {
-    environment: 'node',
     include: ['tests/unit/**/*.test.{ts,tsx}'],
+    environmentMatchGlobs: [
+      ['tests/unit/**/*.test.tsx', 'jsdom'],
+      ['tests/unit/**/*.test.ts', 'node'],
+    ],
   },
 })
