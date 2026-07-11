@@ -3,24 +3,31 @@
 一个高度定制化的“RPG 面板”风格个人博客工作站。
 当前处于 MVP (Minimum Viable Product) 阶段，首要任务是完成高沉浸感的静态首页骨架搭建。
 
-## 🛠️ 技术底座 (Tech Stack)
+## 🛠️ Tech Stack
 
-本项目采用绝对的 Schema-First 和极简主义原则构建：
+This project uses **Schema-First, Edge-Native** tooling:
 
-- **核心框架**: Next.js (App Router) - 利用 SSG 保障首屏极致加载，为后期无缝切入 SSR 铺垫。
-- **语言契约**: TypeScript + Zod - 前端只认 Schema，实现 UI 组件与真实数据源的绝对物理隔离。
-- **样式方案**: Tailwind CSS + CSS Modules - 基础网格排版交由 Tailwind 极速搞定；核心的“像素面板拉伸 (9-Slice)”强视觉逻辑，通过 CSS Modules 纯净化封装。
-- **全局状态**: Zustand (预留，用于音乐播放器等微交互)。
+- **Framework**: TanStack Start — Vite-powered full-stack React framework with type-safe routing.
+- **Routing**: TanStack Router — file-based, fully typed routes (`src/routes/`).
+- **Server**: TanStack Start server functions replace Next.js Route Handlers / RSC; MDX content loaded eagerly via `import.meta.glob`.
+- **Deploy target**: Cloudflare Pages via Nitro `cloudflare-pages` preset.
+- **Language**: TypeScript + Zod for schema-first contracts.
+- **Styling**: Tailwind CSS v4 (via `@tailwindcss/vite`) + `@pxlkit/ui-kit/styles.css`.
+- **State**: Zustand (UI state only — no global store needed for SSR data).
+- **Testing**: Vitest (unit) + Playwright (smoke E2E).
 
-## 🗺️ 当前主线任务 (Current Quest)
+## 🗺️ Current Quest
 
-**阶段一：首页静态骨架搭建**
-- [x] 确立视觉架构与核心资产规范（9-Slice 边框切图范式）
-- [x] 确立去后端化的静态纯前端技术栈
-- [ ] 初始化 Next.js 14 底座
-- [ ] 搭建 CSS Grid 全局非对称网格布局
-- [ ] 封装工业级 `.pixelPanel` (基于 `border-image` 的 9宫格组件)
-- [ ] 装载首页五大模块 (TopBar, SidebarLeft, SidebarRight, MainContent, BottomBar)
+### ✅ Phase 1: Static homepage skeleton
+
+- [x] Pixel-art visual architecture (9-slice borders)
+- [x] Static, no-backend stack
+- [x] TanStack Start migration (replaces Next.js)
+- [ ] Wire MDX content into `src/content/posts/`
+- [ ] Wire Zustand to a music-player / settings panel
+- [ ] Implement draggable / minimisable windows
+
+See `docs/superpowers/specs/2026-07-11-tanstack-start-migration-design.md` for migration details.
 
 ## 🎨 工程审美 (Design System)
 
