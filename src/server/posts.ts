@@ -1,10 +1,9 @@
 import { createServerFn } from '@tanstack/start-client-core'
 import { z } from 'zod'
-import type { ComponentType } from 'react'
 import { FrontmatterSchema } from './schema'
 
 type MDXModule = {
-  default: ComponentType
+  default: unknown
   frontmatter: unknown
 }
 
@@ -29,6 +28,5 @@ export const getPost = createServerFn({ method: 'GET' })
         FrontmatterSchema.parse(mod.frontmatter).slug === data.slug
     )
     if (!match) throw new Error('NOT_FOUND')
-    const meta = FrontmatterSchema.parse(match.frontmatter)
-    return { Component: match.default, meta }
+    return FrontmatterSchema.parse(match.frontmatter)
   })
