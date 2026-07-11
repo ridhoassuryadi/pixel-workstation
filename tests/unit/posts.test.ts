@@ -1,8 +1,13 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 
-// Note: `posts.ts` uses `import.meta.glob` which Vite resolves at build time.
-// In Vitest we stub it via vite-tsconfig-paths + a unit test that imports the
-// real module AFTER a glob polyfill. For now we test the public surface only.
+vi.mock('@tanstack/start-client-core', () => ({
+  createServerFn: () => ({
+    handler: (fn: unknown) => fn,
+    validator: () => ({
+      handler: (fn: unknown) => fn,
+    }),
+  }),
+}))
 
 import { listPosts, getPost } from '~/server/posts'
 

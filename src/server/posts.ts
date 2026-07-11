@@ -1,4 +1,4 @@
-import { createServerFn } from '@tanstack/start'
+import { createServerFn } from '@tanstack/start-client-core'
 import { z } from 'zod'
 import type { ComponentType } from 'react'
 import { FrontmatterSchema } from './schema'
