@@ -8,6 +8,7 @@ export default tseslint.config(
   {
     ignores: [
       'dist',
+      '.next',
       '.tanstack',
       'node_modules',
       'coverage',
@@ -15,15 +16,15 @@ export default tseslint.config(
       'test-results',
     ],
   },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
   {
-    extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
       ecmaVersion: 2022,
       globals: {
         ...globals.browser,
         ...globals.node,
-        ...globals.es2022,
       },
     },
     plugins: {
@@ -32,10 +33,7 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      'react-refresh/only-export-components': [
-        'warn',
-        { allowConstantExport: true },
-      ],
+      'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
   {
@@ -44,6 +42,9 @@ export default tseslint.config(
       globals: {
         ...globals.node,
       },
+    },
+    rules: {
+      'react-refresh/only-export-components': 'off',
     },
   },
 )
