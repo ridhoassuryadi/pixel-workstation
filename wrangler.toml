@@ -1,0 +1,8 @@
+name = "pixel-workstation"
+compatibility_date = "2025-01-15"
+pages_build_output_dir = "./dist"
+
+# Optional KV (uncomment when needed):
+# [[kv_namespaces]]
+# binding = "BLOG_KV"
+# id = ""
